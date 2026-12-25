@@ -85,3 +85,7 @@ Internal use — 開志創造大学情報デザイン学部
 ## GitHub運用
 
 コード・ドキュメントのみをGit管理する。内部資料（`engawa/`）や学生の実物データ（pptx/docx）は`.gitignore`で除外済み。NeKo全体のGitHub運用方針は neko リポジトリの `docs/GitHub運用ルール.md`（2026-09-22）を参照。
+
+### 見張り（keep-alive）が止まらないようにする
+
+`.github/workflows/keep-alive.yml` が1日4回アプリを開いて、Streamlit Cloud の休止を防いでいる。公開リポの定時実行は、リポに60日動きが無いと GitHub が自動で止める（[GitHub の説明](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)）。止まっていたら、Actions の画面で Keep Alive を開いて「Enable workflow」を押す。
